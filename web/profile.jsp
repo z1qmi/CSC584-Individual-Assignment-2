@@ -12,48 +12,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Profile</title>
+    <title>Profile Saved</title>
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/style.css">
 </head>
 <body>
     <div class="container">
-        <h1>My Personal Profile</h1>
-        <p class="subtitle">Here are your submitted details</p>
+        <h1>Profile Saved</h1>
+        <p class="subtitle">Your details have been saved to the database.</p>
         
         <div class="profile-details">
             <p>
                 <strong>Name:</strong>
-                <c:out value="${requestScope.name}" />
+                <c:out value="${requestScope.profile.name}" />
             </p>
 
             <p>
                 <strong>Student ID:</strong>
-                <c:out value="${requestScope.studentId}" />
+                <c:out value="${requestScope.profile.studentID}" />
             </p>
 
             <p>
                 <strong>Programme:</strong>
-                <c:out value="${requestScope.programme}" />
+                <c:out value="${requestScope.profile.programme}" />
             </p>
 
             <p>
                 <strong>Email:</strong>
-                <c:out value="${requestScope.email}" />
+                <c:out value="${requestScope.profile.email}" />
             </p>
 
             <p>
                 <strong>Hobbies:</strong>
-                <c:out value="${requestScope.hobbies}" />
+                <c:out value="${requestScope.profile.hobbies}" />
             </p>
 
             <p>
                 <strong>Short Self-Introduction:</strong>
-                <span class="introduction"><c:out value="${requestScope.introduction}" /></span>
+                <span class="introduction"><c:out value="${requestScope.profile.introduction}" /></span>
             </p>
         </div>
 
-        <a href="index.html" class="back-link">Back to Form</a>
+        <div class="actions">
+            <a href="<c:url value='/index.html'/>" class="back-link">Add Another Profile</a>
+            <a href="<c:url value='/ProfileServlet'/>">View Saved Profiles</a>
+        </div>
     </div>
 </body>
 </html>

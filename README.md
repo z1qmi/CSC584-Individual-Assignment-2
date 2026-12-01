@@ -1,102 +1,40 @@
-
 # CSC584 Individual Assignment 2
-
 
 Hi, I'm Raziq Rahimi bin Sofian (2026129983) from CS2404C!
 
-This is a Personal Profile Web Application that collects information through an HTML form, processes it using a Java Servlet with HTTP POST, and displays the submitted profile on a JSP page.
+This Profile Management System builds on the Assignment 1 profile form. It stores student profiles in Java DB (Apache Derby) and displays the saved records with JSP and JSTL.
 
-## Development Status
+## Features
 
-This project starts from the working Assignment 1 application. The form, Servlet, JSP display, CSS, and screenshots are inherited from that application.
+- Save name, student ID, programme, email, hobbies, and a short self-introduction.
+- Confirm a successful save and list the profiles stored in Derby.
+- Search by a full student ID or part of a name, regardless of case (Option A).
+- Prevent duplicate student IDs and enforce the database's field lengths.
 
-The Assignment 2 database features are not implemented yet. The next steps are:
+## Setup and run
 
-- Create StudentProfilesDB and the Profile table, with database.sql.
-- Add ProfileBean with private fields and public getters and setters.
-- Use JDBC in the Servlet to save and retrieve profiles.
-- Display the saved profile and all stored records in JSP pages.
-- Implement at least one search, edit, delete, or filter feature.
-- Update this README and the screenshots for the finished system.
+1. Install JDK 8 and register GlassFish 4.1.1 in NetBeans 8.2. Use the Java DB (Derby) bundled with GlassFish.
+2. Start the Java DB network server on port `1527`, using **Services → Databases → Java DB → Start Server** in NetBeans or `asadmin start-database` from the GlassFish `bin` folder.
+3. Ensure GlassFish has the Derby JDBC driver. If `derbyclient.jar` is missing from the `lib` folder of the domain registered in NetBeans, copy it there from the GlassFish installation's `javadb/lib` folder and restart GlassFish.
+4. From the project folder, run [database.sql](database.sql) once with Derby's `ij` tool. It creates `StudentProfilesDB` and its `Profile` table. For example, in PowerShell with JDK 8 on your `PATH`, run the command below and adjust the GlassFish installation path if needed.
 
-## Current Features
+   ```powershell
+   java -jar "C:/Program Files/glassfish-4.1.1/javadb/lib/derbyrun.jar" ij database.sql
+   ```
 
-- Collects name, student ID, programme, email, hobbies, and a short self-introduction.
-    
-- Checks required fields and email format through browser validation.
-    
-- Displays the submitted details on a styled profile page.
-    
-- Provides a responsive layout and a form reset button.
-    
-- Uses no database.
+5. Select **File → Open Project** in NetBeans and open this folder. If prompted, select your GlassFish server. Right-click the project and choose **Clean and Build**, then run `index.html` from **Web Pages**.
+6. Open [the profile form](http://localhost:8080/CSC584IndividualAssignment2/index.html). Enter a sample profile, choose **Save Profile**, and then open **View Saved Profiles** to find it by student ID or name.
 
+## How it works
 
-## Technologies
+`ProfileServlet` reads the form and populates `ProfileBean`. `ProfileDAO` uses JDBC prepared statements to insert and retrieve records from the `Profile` table. `profile.jsp` displays the saved profile, and `viewProfiles.jsp` lists the records and search results. Both JSPs use JSTL `c:out` when displaying submitted values.
 
-- HTML5
-    
-- CSS3
-    
-- Java Servlet
-    
-- JavaServer Pages (JSP)
-    
-- JSTL
-    
-- Java EE 7 Web
-    
-- NetBeans IDE 8.2
-    
-- GlassFish Server 4.1.1
+## Screenshots
 
+### Save confirmation
 
-## Requirements
+![Save confirmation using a demo profile](screenshots/assignment2-confirmation.jpg)
 
-- JDK 8
-    
-- NetBeans IDE 8.2 with Java Web support
-    
-- GlassFish Server 4.1.1
+### Saved profiles and search
 
-
-## How to Run
-
-1. Download or clone this repository. Extract it if downloaded as a ZIP.
-    
-2. Open NetBeans and select File → Open Project.
-    
-3. Select the project folder containing build.xml and nbproject.
-    
-4. In the project properties, confirm that the Java platform points to JDK 8.
-    
-5. Under Run, select your registered GlassFish Server 4.1.1.
-    
-6. Right-click the project and select Clean and Build.
-    
-7. Right-click index.html under Web Pages and select Run File.
-    
-8. Complete the form and click View My Profile.
-
-
-With the default port and configured context path, the form is available at:
-
-[http://localhost:8080/CSC584IndividualAssignment2/index.html](http://localhost:8080/CSC584IndividualAssignment2/index.html)
-
-Adjust the address if your server uses a different port or context path. The application must run through GlassFish.
-
-## Application Flow
-
-HTML Form → ProfileServlet (HTTP POST) → profile.jsp
-
-The Servlet reads the form parameters, stores them as request attributes, and forwards the request to the JSP for display.
-
-## Screenshots from the Assignment 1 Starting Point
-
-### Profile Form
-
-![Profile form](screenshots/form.png)
-
-### Profile Result
-
-![Profile result](screenshots/profile.png)
+![Saved profiles page with the search form and a demo profile](screenshots/assignment2-profiles.jpg)

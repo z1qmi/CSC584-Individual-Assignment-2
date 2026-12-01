@@ -119,6 +119,44 @@ button[type="reset"]:hover {
     overflow-wrap: anywhere;
 }
 
+.actions {
+    align-items: center;
+}
+
+.profile-list {
+    max-width: 920px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.profile-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #dce3ef;
+    border-radius: 10px;
+    background: #f7f9fc;
+    overflow-wrap: anywhere;
+}
+
+.profile-card h2 {
+    margin: 0 0 12px;
+    color: #2446a6;
+    font-size: 1.2rem;
+}
+
+.profile-card dt {
+    font-weight: bold;
+}
+
+.profile-card dd {
+    margin: 0 0 8px;
+}
+
 @media (max-width: 480px) {
     body {
         padding: 20px 12px;
@@ -126,6 +164,10 @@ button[type="reset"]:hover {
 
     .container {
         padding: 24px 20px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
     }
 }
 

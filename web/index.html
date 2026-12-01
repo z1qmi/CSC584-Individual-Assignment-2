@@ -8,47 +8,49 @@ and open the template in the editor.
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Profile Form</title>
+    <title>Add a Student Profile</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <h1>Personal Profile</h1>
+        <h1>Add a Student Profile</h1>
+        <p class="subtitle">Complete all six fields to save a new profile.</p>
+        <p><a href="ProfileServlet">View Saved Profiles</a></p>
         <form action="ProfileServlet" method="post">
             <p>
                 <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
+                <input type="text" id="name" name="name" maxlength="100" required>
             </p>
 
             <p>
                 <label for="studentId">Student ID:</label>
-                <input type="text" id="studentId" name="studentId" required>
+                <input type="text" id="studentId" name="studentId" maxlength="20" required>
             </p>
 
             <p>
                 <label for="programme">Programme:</label>
-                <input type="text" id="programme" name="programme"
+                <input type="text" id="programme" name="programme" maxlength="100"
                        placeholder="Example: Bachelor of Computer Science" required>
             </p>
 
             <p>
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" maxlength="100" required>
             </p>
 
             <p>
                 <label for="hobbies">Hobbies:</label>
-                <input type="text" id="hobbies" name="hobbies"
+                <input type="text" id="hobbies" name="hobbies" maxlength="255"
                        placeholder="Example: Reading, gaming, badminton" required>
             </p>
 
             <p>
                 <label for="introduction">Short Self-Introduction:</label>
                 <textarea id="introduction" name="introduction"
-                          rows="5" cols="40" required></textarea>
+                          rows="5" cols="40" maxlength="500" required></textarea>
             </p>
             <div class="actions">
-                <button type="submit">View My Profile</button>
+                <button type="submit">Save Profile</button>
                 <button type="reset">Clear Form</button>
             </div>
         </form>
